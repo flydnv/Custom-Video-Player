@@ -1,9 +1,24 @@
 const video = document.querySelector("#video");
 const stateBtn = document.querySelector(".video__state");
+const progress = document.querySelector(".progress");
+const bar = document.querySelector(".bar");
 const duration = document.querySelector("#duration");
 const currentTime = document.querySelector("#current__time");
-video.volume = 0.3;
+const volumeChanger = document.querySelector("#volume__changer")
+
+progress.addEventListener("click",(e)=>{
+    time = e.offsetX
+    video.currentTime = time
+})
+
+volumeChanger.addEventListener("input",()=>{
+    let v = volumeChanger.value / 100
+    video.volume = v;
+    volumeChanger.nextElementSibling.textContent = `${volumeChanger.value}%`
+})
 video.addEventListener("timeupdate", () => {
+  const percentage = (video.currentTime / video.duration) * 100;
+  bar.style.width = `${percentage}%`;
   let minute = Math.trunc(video.currentTime / 60);
   let second = Math.round(video.currentTime % 60);
   minute = minute < 10 ? `0${minute}` : minute;

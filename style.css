@@ -31,13 +31,13 @@ body {
   padding: 10px;
 }
 .progress {
-  height: 3px;
-  width: 400px;
+  height: 6px;
+  width: 300px;
   background-color: grey;
+  cursor: pointer;
 }
 .bar {
   height: 100%;
-  width: 45%;
   background-color: #feca57;
 }
 .video__state {
